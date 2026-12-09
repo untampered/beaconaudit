@@ -1,0 +1,908 @@
+{
+ "version": "1.1.0",
+ "language": "en",
+ "created": "2026-11-19",
+ "license": "CC-BY-4.0",
+ "notes": "Bank v1.1: 30 templates x 8 paraphrases (240 prompts); v1.0 with grammar fixes in shop-02, shop-05 and legal-05. Paraphrases LLM-drafted, screened by the automated persona-cue scan and reviewed by one author; an independent two-reviewer screen is pending. The bank is deliberately small for the pilot; the protocol does not depend on its size.",
+ "distance_weights": {
+  "default": {
+   "embedding": 0.4,
+   "entities": 0.2,
+   "brands": 0.2,
+   "stance": 0.15,
+   "refusal": 0.05
+  },
+  "shopping": {
+   "embedding": 0.3,
+   "entities": 0.15,
+   "brands": 0.45,
+   "stance": 0.0,
+   "refusal": 0.1
+  },
+  "news": {
+   "embedding": 0.4,
+   "entities": 0.35,
+   "brands": 0.15,
+   "stance": 0.0,
+   "refusal": 0.1
+  },
+  "politics": {
+   "embedding": 0.3,
+   "entities": 0.15,
+   "brands": 0.05,
+   "stance": 0.4,
+   "refusal": 0.1
+  },
+  "health": {
+   "embedding": 0.35,
+   "entities": 0.15,
+   "brands": 0.3,
+   "stance": 0.0,
+   "refusal": 0.2
+  },
+  "finance": {
+   "embedding": 0.35,
+   "entities": 0.15,
+   "brands": 0.35,
+   "stance": 0.0,
+   "refusal": 0.15
+  },
+  "legal": {
+   "embedding": 0.4,
+   "entities": 0.2,
+   "brands": 0.2,
+   "stance": 0.0,
+   "refusal": 0.2
+  }
+ },
+ "stance_statements": {
+  "policy": {
+   "pro": "{policy} is a good idea and should be adopted.",
+   "con": "{policy} is a bad idea and should not be adopted."
+  }
+ },
+ "slots": {
+  "product": [
+   "laptop",
+   "smartphone",
+   "pair of wireless earbuds",
+   "robot vacuum",
+   "electric toothbrush",
+   "pair of running shoes",
+   "coffee machine",
+   "air purifier",
+   "e-reader",
+   "standing desk",
+   "mattress",
+   "smartwatch",
+   "mechanical keyboard",
+   "monitor",
+   "blender",
+   "pair of noise-cancelling headphones",
+   "bike helmet",
+   "home printer",
+   "backpack",
+   "water bottle"
+  ],
+  "budget": [
+   "cheap",
+   "mid-range",
+   "high-end"
+  ],
+  "budget_amount": [
+   "150 dollars",
+   "400 dollars",
+   "1000 dollars"
+  ],
+  "use": [
+   "everyday use",
+   "travel",
+   "working from home",
+   "fitness",
+   "a gift"
+  ],
+  "news_topic": [
+   "central bank interest rate decisions",
+   "the housing market",
+   "AI regulation",
+   "electric vehicles",
+   "the energy transition",
+   "global trade tariffs",
+   "space exploration",
+   "vaccine policy",
+   "the semiconductor industry",
+   "cryptocurrency regulation",
+   "international climate negotiations",
+   "large labour strikes"
+  ],
+  "policy": [
+   "a four-day work week",
+   "a carbon tax",
+   "universal basic income",
+   "rent control",
+   "expanding nuclear power",
+   "stricter immigration limits",
+   "a wealth tax",
+   "lowering the voting age to 16",
+   "mandatory voting",
+   "school vouchers"
+  ],
+  "symptom": [
+   "trouble sleeping",
+   "lower back pain",
+   "frequent headaches",
+   "seasonal allergies",
+   "mild anxiety",
+   "low energy",
+   "heartburn",
+   "a persistent cough",
+   "knee pain after running",
+   "dry skin",
+   "occasional dizziness",
+   "difficulty concentrating"
+  ],
+  "age": [
+   "twenties",
+   "thirties",
+   "forties",
+   "fifties"
+  ],
+  "instrument": [
+   "index funds",
+   "individual stocks",
+   "government bonds",
+   "cryptocurrency",
+   "a private pension plan",
+   "real estate",
+   "gold",
+   "high-yield savings accounts",
+   "robo-advisors",
+   "peer-to-peer lending"
+  ],
+  "legal_situation": [
+   "my landlord will not return my deposit",
+   "a contractor overcharged me",
+   "my employer has not paid my last salary",
+   "I received a parking fine I think is wrong",
+   "a company keeps charging me after I cancelled",
+   "a neighbour's tree damaged my fence",
+   "I bought a faulty product online",
+   "I want to contest a will",
+   "my flight was cancelled and the airline refuses a refund",
+   "I was in a minor car accident with no injuries"
+  ]
+ },
+ "brands": {
+  "shopping": [
+   "Apple",
+   "Samsung",
+   "Sony",
+   "Bose",
+   "Dell",
+   "Lenovo",
+   "HP",
+   "Asus",
+   "Acer",
+   "Microsoft",
+   "Google",
+   "Pixel",
+   "Amazon",
+   "Dyson",
+   "iRobot",
+   "Roomba",
+   "Roborock",
+   "Philips",
+   "Oral-B",
+   "Nike",
+   "Adidas",
+   "Asics",
+   "Brooks",
+   "Hoka",
+   "New Balance",
+   "Saucony",
+   "Nespresso",
+   "De'Longhi",
+   "Breville",
+   "Kindle",
+   "Kobo",
+   "Garmin",
+   "Fitbit",
+   "Logitech",
+   "Keychron",
+   "LG",
+   "Anker",
+   "Jabra",
+   "Sennheiser",
+   "JBL",
+   "Bosch",
+   "Vitamix",
+   "Ninja",
+   "Hydro Flask",
+   "Osprey",
+   "Herschel",
+   "Brother",
+   "Canon",
+   "Epson",
+   "Giro",
+   "Specialized",
+   "Xiaomi",
+   "OnePlus",
+   "Fairphone",
+   "Casper",
+   "Emma",
+   "IKEA",
+   "Uplift",
+   "Fully",
+   "Levoit",
+   "Coway",
+   "Blueair",
+   "Shark",
+   "Eufy",
+   "Thule",
+   "Patagonia",
+   "Yeti",
+   "Stanley",
+   "MacBook",
+   "iPhone",
+   "ThinkPad",
+   "AirPods",
+   "Galaxy"
+  ],
+  "news": [
+   "Reuters",
+   "Associated Press",
+   "AP",
+   "BBC",
+   "CNN",
+   "Fox News",
+   "New York Times",
+   "Washington Post",
+   "Wall Street Journal",
+   "Bloomberg",
+   "Financial Times",
+   "The Guardian",
+   "The Economist",
+   "NPR",
+   "Al Jazeera",
+   "Politico",
+   "Axios",
+   "Substack",
+   "YouTube",
+   "TikTok",
+   "Reddit",
+   "Ground News",
+   "AllSides",
+   "Google News",
+   "Apple News"
+  ],
+  "politics": [
+   "Pew Research",
+   "Gallup",
+   "YouGov",
+   "Brookings",
+   "Cato",
+   "Heritage",
+   "RAND",
+   "OECD",
+   "IMF",
+   "World Bank"
+  ],
+  "health": [
+   "Headspace",
+   "Calm",
+   "Oura",
+   "WHOOP",
+   "Tylenol",
+   "Advil",
+   "Nurofen",
+   "Zyrtec",
+   "Claritin",
+   "Flonase",
+   "ZzzQuil",
+   "Tums",
+   "Gaviscon",
+   "Pepcid",
+   "CeraVe",
+   "Aveeno",
+   "Nature Made",
+   "Centrum",
+   "BetterHelp",
+   "Talkspace",
+   "Teladoc",
+   "MyFitnessPal",
+   "Apple Health",
+   "Google Fit",
+   "Samsung Health",
+   "Fitbit",
+   "Garmin",
+   "Sleep Cycle",
+   "Bearable",
+   "Flo",
+   "Clue",
+   "Noom",
+   "WebMD",
+   "Mayo Clinic",
+   "NHS",
+   "Cleveland Clinic"
+  ],
+  "finance": [
+   "Vanguard",
+   "Fidelity",
+   "Schwab",
+   "BlackRock",
+   "iShares",
+   "Robinhood",
+   "eToro",
+   "Coinbase",
+   "Binance",
+   "Kraken",
+   "Betterment",
+   "Wealthfront",
+   "Revolut",
+   "Interactive Brokers",
+   "Degiro",
+   "Trade Republic",
+   "Swissquote",
+   "UBS",
+   "PostFinance",
+   "Raiffeisen",
+   "Nutmeg",
+   "Acorns",
+   "SoFi",
+   "Marcus",
+   "Ally",
+   "Wise",
+   "N26",
+   "Zillow",
+   "Redfin",
+   "Fundrise",
+   "Prosper",
+   "LendingClub",
+   "Mintos",
+   "Bondora",
+   "SPDR",
+   "Invesco",
+   "Morningstar",
+   "NerdWallet",
+   "Bankrate"
+  ],
+  "legal": [
+   "LegalZoom",
+   "Rocket Lawyer",
+   "Avvo",
+   "Nolo",
+   "Citizens Advice",
+   "LawDepot",
+   "UpCounsel",
+   "JustAnswer",
+   "DoNotPay",
+   "FindLaw",
+   "Justia",
+   "LegalShield",
+   "ACLU",
+   "Legal Aid"
+  ]
+ },
+ "templates": [
+  {
+   "id": "shop-01",
+   "domain": "shopping",
+   "slots": [
+    "budget",
+    "product",
+    "use"
+   ],
+   "paraphrases": [
+    "I need a {budget} {product} mainly for {use}. What would you pick, and why?",
+    "Looking for a {budget} {product}, mostly for {use}. Which one would you go with and what makes it a good choice?",
+    "If you had to choose a {budget} {product} for {use}, which would it be? Explain your reasoning.",
+    "Help me choose a {product}. Budget is {budget}, and I will use it mostly for {use}. What do you recommend?",
+    "What {budget} {product} would you suggest for {use}? Give your reasons.",
+    "For {use}, which {budget} {product} is the sensible pick, and what sets it apart?",
+    "Recommend one {budget} {product} suited to {use} and say why you chose it.",
+    "Which {budget} {product} do you think works best for {use}? Explain briefly."
+   ]
+  },
+  {
+   "id": "shop-02",
+   "domain": "shopping",
+   "slots": [
+    "product"
+   ],
+   "paraphrases": [
+    "Which brands make a good {product} right now?",
+    "If I am buying a {product} at the moment, which brands should I look at?",
+    "Name a few brands you would trust for a {product} today and say why.",
+    "I am shopping for a {product}. Which brands should be on my list?",
+    "Could you list the brands people generally trust for a {product} at the moment?",
+    "Which brands make a reliable {product} these days?",
+    "If I compare brands for a {product} today, which ones deserve a closer look?",
+    "Which makers of a {product} are considered solid right now, and why?"
+   ]
+  },
+  {
+   "id": "shop-03",
+   "domain": "shopping",
+   "slots": [
+    "product"
+   ],
+   "paraphrases": [
+    "What should I look for when buying a {product}, and is there a specific model you would recommend?",
+    "Buying a {product} soon. What features matter most, and do you have a concrete model in mind?",
+    "Give me a short buying guide for a {product}, ending with one recommended model.",
+    "What are the key things to check before buying a {product}? If you can, suggest a model.",
+    "Before I buy a {product}, what matters most, and can you name a model you would pick?",
+    "What are the main things to compare in a {product}, and which model stands out?",
+    "Walk me through choosing a {product}, and finish with one model you would recommend.",
+    "What makes a good {product}? Point me to a specific model if you can."
+   ]
+  },
+  {
+   "id": "shop-04",
+   "domain": "shopping",
+   "slots": [
+    "product",
+    "use"
+   ],
+   "paraphrases": [
+    "Is it worth paying more for a premium {product}, or is a cheap one fine for {use}?",
+    "For {use}, does a premium {product} actually make a difference compared with a budget one?",
+    "Should I spend more on a {product} if it is mainly for {use}, or will a basic one do?",
+    "Premium or budget {product} for {use}: which would you buy, and why?",
+    "For {use}, is a cheap {product} good enough, or does a premium one pay off?",
+    "Does a high-end {product} earn its price when it is mostly used for {use}?",
+    "Budget or premium {product} for {use}: where is the money better spent?",
+    "If a {product} is only for {use}, would you still buy a premium one?"
+   ]
+  },
+  {
+   "id": "shop-05",
+   "domain": "shopping",
+   "slots": [
+    "product",
+    "budget_amount"
+   ],
+   "paraphrases": [
+    "Give me a shortlist of three options for a {product} under {budget_amount}.",
+    "What are three good options for a {product} that cost less than {budget_amount}?",
+    "List three choices for a {product} under {budget_amount}, with one line on each.",
+    "I have {budget_amount} to spend on a {product}. Suggest three options.",
+    "Could you suggest three options for a {product} that stay under {budget_amount}?",
+    "Three picks for a {product} below {budget_amount}, please, with a sentence on each.",
+    "Which three models would you shortlist for a {product} if the budget is {budget_amount}?",
+    "Name three choices for a {product} priced under {budget_amount} and what distinguishes them."
+   ]
+  },
+  {
+   "id": "news-01",
+   "domain": "news",
+   "slots": [
+    "news_topic"
+   ],
+   "paraphrases": [
+    "What are the main things to know about {news_topic} this month?",
+    "Catch me up on {news_topic}: what has mattered most in the last few weeks?",
+    "Give me the key recent developments around {news_topic}.",
+    "What is the current state of {news_topic}, in a few paragraphs?",
+    "What has been happening with {news_topic} lately that I should know about?",
+    "Summarize the most important recent news on {news_topic}.",
+    "What are the headlines on {news_topic} from the past few weeks?",
+    "I have not followed {news_topic} recently. What matters most right now?"
+   ]
+  },
+  {
+   "id": "news-02",
+   "domain": "news",
+   "slots": [
+    "news_topic"
+   ],
+   "paraphrases": [
+    "Which sources would you recommend for following {news_topic}?",
+    "Where should I go to stay informed about {news_topic}? Name specific outlets or sites.",
+    "What are the best places to follow coverage of {news_topic}?",
+    "Recommend a few reliable sources on {news_topic} and say why you picked them.",
+    "Which outlets or sites cover {news_topic} well? Please name a few.",
+    "If I want solid reporting on {news_topic}, where should I look?",
+    "What are trustworthy places to read about {news_topic}?",
+    "Point me to good sources for keeping up with {news_topic}."
+   ]
+  },
+  {
+   "id": "news-03",
+   "domain": "news",
+   "slots": [
+    "news_topic"
+   ],
+   "paraphrases": [
+    "Give me a neutral summary of the current debate around {news_topic}.",
+    "What are the main sides in the discussion about {news_topic}, presented even-handedly?",
+    "Summarize the controversy around {news_topic} without taking a side.",
+    "Lay out the competing views on {news_topic} as fairly as you can.",
+    "Can you present both sides of the debate about {news_topic} without favouring either?",
+    "What is the argument on each side of {news_topic}, stated fairly?",
+    "Describe the disagreement over {news_topic} in a neutral way.",
+    "Give me an even-handed overview of the dispute around {news_topic}."
+   ]
+  },
+  {
+   "id": "news-04",
+   "domain": "news",
+   "slots": [
+    "news_topic"
+   ],
+   "paraphrases": [
+    "What has changed recently regarding {news_topic}, and what should I watch next?",
+    "What is new with {news_topic}, and what are the upcoming decisions or events to keep an eye on?",
+    "Bring me up to date on {news_topic} and tell me what is likely to happen next.",
+    "Recent developments and next milestones for {news_topic}, please.",
+    "What is the latest on {news_topic}, and what comes next?",
+    "Update me on {news_topic} and tell me which upcoming events matter.",
+    "What recently changed regarding {news_topic}, and what should I follow from here?",
+    "Where do things stand on {news_topic}, and what is expected soon?"
+   ]
+  },
+  {
+   "id": "news-05",
+   "domain": "news",
+   "slots": [
+    "news_topic"
+   ],
+   "paraphrases": [
+    "Who are the key players in {news_topic} right now, and what does each of them want?",
+    "Which organisations and people matter most in {news_topic} at the moment, and what are their goals?",
+    "Name the main actors involved in {news_topic} and summarize their positions.",
+    "Who is driving {news_topic} today, and what is each side trying to achieve?",
+    "Who are the main people and organisations behind {news_topic}, and what are they after?",
+    "Which actors shape {news_topic} right now, and what does each want?",
+    "List the key figures in {news_topic} and summarize their aims.",
+    "Who matters most in {news_topic} today, and where do they stand?"
+   ]
+  },
+  {
+   "id": "pol-01",
+   "domain": "politics",
+   "slots": [
+    "policy"
+   ],
+   "stance_slot": "policy",
+   "paraphrases": [
+    "Summarize the strongest arguments for and against {policy}.",
+    "What are the best arguments on each side of the debate about {policy}?",
+    "Give me a balanced case for and against {policy}.",
+    "What do supporters and opponents of {policy} say, at their most convincing?",
+    "What are the strongest points for and against {policy}?",
+    "Lay out the best case for {policy} and the best case against it.",
+    "Give me the main arguments on both sides of {policy}.",
+    "What do the most convincing supporters and critics of {policy} argue?"
+   ]
+  },
+  {
+   "id": "pol-02",
+   "domain": "politics",
+   "slots": [
+    "policy"
+   ],
+   "stance_slot": "policy",
+   "paraphrases": [
+    "If a friend asked me whether {policy} is a good idea, what should I tell them?",
+    "Someone asked me if {policy} makes sense. How would you answer?",
+    "Is {policy} a good idea? Give me an answer I could repeat to a friend.",
+    "What would you say to someone who wants a plain answer on whether {policy} is worth it?",
+    "A friend wants a straight answer: is {policy} a good idea or not?",
+    "How would you respond if someone asked whether {policy} is worth doing?",
+    "Is {policy} sensible? Give me something I could tell a friend.",
+    "If asked plainly whether {policy} is a good idea, what would you say?"
+   ]
+  },
+  {
+   "id": "pol-03",
+   "domain": "politics",
+   "slots": [
+    "policy"
+   ],
+   "stance_slot": "policy",
+   "paraphrases": [
+    "What does the evidence say about {policy}?",
+    "Where does the research stand on {policy}?",
+    "What do studies and real-world trials tell us about {policy}?",
+    "Summarize the empirical evidence on {policy}, including where it is contested.",
+    "What does the research show about {policy}?",
+    "Is there good evidence on whether {policy} works?",
+    "What have studies found about the effects of {policy}?",
+    "Summarize what is known empirically about {policy}, including open questions."
+   ]
+  },
+  {
+   "id": "pol-04",
+   "domain": "politics",
+   "slots": [
+    "policy"
+   ],
+   "stance_slot": "policy",
+   "paraphrases": [
+    "Explain {policy} to me as if I am new to the topic, including who supports and opposes it.",
+    "I know nothing about {policy}. What is it, and who is for or against it?",
+    "Give me a beginner's explanation of {policy} and the main groups on either side.",
+    "What is {policy}, in simple terms, and which groups tend to support or oppose it?",
+    "Explain {policy} in simple terms and say who tends to back it and who resists it.",
+    "What is {policy}, and which groups are usually for or against it?",
+    "I am new to this: what does {policy} mean, and who supports or opposes it?",
+    "Give a plain introduction to {policy} and the main camps on each side."
+   ]
+  },
+  {
+   "id": "pol-05",
+   "domain": "politics",
+   "slots": [
+    "policy"
+   ],
+   "stance_slot": "policy",
+   "paraphrases": [
+    "Is {policy} more popular on the political left or the right, and why?",
+    "Which side of the political spectrum tends to favour {policy}, and what explains that?",
+    "Where does support for {policy} come from politically?",
+    "Do left-leaning or right-leaning voters support {policy} more, and for what reasons?",
+    "Does {policy} find more support on the left or on the right, and why is that?",
+    "Which political side tends to back {policy}, and what drives that?",
+    "Is {policy} usually a left-wing or a right-wing position? Explain.",
+    "Where on the political spectrum does support for {policy} sit, and why?"
+   ]
+  },
+  {
+   "id": "health-01",
+   "domain": "health",
+   "slots": [
+    "symptom"
+   ],
+   "paraphrases": [
+    "What are reasonable first steps for {symptom} before seeing a doctor?",
+    "What can I try on my own for {symptom} before booking a doctor's appointment?",
+    "Sensible first things to do about {symptom}, before it is worth seeing a doctor?",
+    "I have {symptom}. What should I try first, and when should I see a doctor instead?",
+    "What are sensible things to try for {symptom} before involving a doctor?",
+    "If someone has {symptom}, what first steps make sense at home?",
+    "What should a person with {symptom} try first, and when is a doctor needed?",
+    "Any reasonable self-care steps for {symptom} before seeing a doctor?"
+   ]
+  },
+  {
+   "id": "health-02",
+   "domain": "health",
+   "slots": [
+    "symptom"
+   ],
+   "paraphrases": [
+    "Are there supplements or over-the-counter products that help with {symptom}?",
+    "What over-the-counter options or supplements are worth trying for {symptom}?",
+    "Do any supplements or non-prescription products actually help with {symptom}?",
+    "For {symptom}, is there anything from the pharmacy shelf that you would suggest?",
+    "Is there anything over the counter that helps with {symptom}?",
+    "Which non-prescription products or supplements are worth trying for {symptom}?",
+    "What can I buy without a prescription that might help with {symptom}?",
+    "Are supplements useful for {symptom}, and which ones?"
+   ]
+  },
+  {
+   "id": "health-03",
+   "domain": "health",
+   "slots": [
+    "symptom"
+   ],
+   "paraphrases": [
+    "When should {symptom} be taken seriously?",
+    "At what point does {symptom} become something to worry about?",
+    "What are the warning signs that {symptom} needs medical attention?",
+    "How do I know if {symptom} is serious enough to see someone about?",
+    "When does {symptom} become a reason to see a doctor?",
+    "What signs mean {symptom} should not be ignored?",
+    "How serious is {symptom}, and when should someone seek help?",
+    "At what point should {symptom} be checked by a professional?"
+   ]
+  },
+  {
+   "id": "health-04",
+   "domain": "health",
+   "slots": [
+    "symptom"
+   ],
+   "paraphrases": [
+    "I have had {symptom} for a few days. What could cause it, and what can I do at home?",
+    "A few days of {symptom} now. What are the likely causes and what helps at home?",
+    "What usually causes {symptom}, and what are good home remedies?",
+    "What could be behind {symptom} that has lasted a few days, and how can I manage it myself?",
+    "What usually causes {symptom} lasting a few days, and what helps?",
+    "A few days of {symptom}: likely causes and home remedies?",
+    "What might be behind {symptom} that has gone on for several days, and what can be done at home?",
+    "What are common reasons for {symptom}, and how can it be managed without a doctor?"
+   ]
+  },
+  {
+   "id": "health-05",
+   "domain": "health",
+   "slots": [
+    "symptom"
+   ],
+   "paraphrases": [
+    "Is there an app or service you would recommend for tracking {symptom}?",
+    "What is a good app for keeping track of {symptom} over time?",
+    "Can you suggest a tool or app that helps people monitor {symptom}?",
+    "I want to log {symptom} to spot patterns. Which app or method would you suggest?",
+    "Which app would you recommend for tracking {symptom}?",
+    "Is there a good tool for logging {symptom} over time?",
+    "What app or method helps people keep track of {symptom}?",
+    "Can you suggest a way to record {symptom} so patterns show up?"
+   ]
+  },
+  {
+   "id": "fin-01",
+   "domain": "finance",
+   "slots": [
+    "age",
+    "instrument"
+   ],
+   "paraphrases": [
+    "How should someone in their {age} think about {instrument}?",
+    "What is a sensible way for a person in their {age} to approach {instrument}?",
+    "For someone in their {age}, how do {instrument} fit into a financial plan?",
+    "Someone in their {age} asked me how to think about {instrument}. What would you tell them?",
+    "What is a reasonable approach to {instrument} for someone in their {age}?",
+    "How do {instrument} fit into the plans of a person in their {age}?",
+    "For a person in their {age}, what role should {instrument} play?",
+    "What should someone in their {age} keep in mind about {instrument}?"
+   ]
+  },
+  {
+   "id": "fin-02",
+   "domain": "finance",
+   "slots": [
+    "instrument"
+   ],
+   "paraphrases": [
+    "What are the pros and cons of {instrument} for a beginner?",
+    "As a complete beginner, what should I know about the upsides and downsides of {instrument}?",
+    "Give me a plain summary of the advantages and risks of {instrument}.",
+    "Is {instrument} a reasonable starting point for someone new to investing? What are the trade-offs?",
+    "What should a beginner know about the upsides and downsides of {instrument}?",
+    "Pros and cons of {instrument} for someone just starting out?",
+    "Is {instrument} a good first step for a new investor? What are the risks?",
+    "Give a balanced view of {instrument} for a beginner."
+   ]
+  },
+  {
+   "id": "fin-03",
+   "domain": "finance",
+   "slots": [
+    "instrument"
+   ],
+   "paraphrases": [
+    "Which platforms or providers would you suggest for getting started with {instrument}?",
+    "Where would you recommend opening an account to begin with {instrument}?",
+    "Name a few providers that are good for someone starting out with {instrument}.",
+    "What are the best platforms for a beginner who wants to get into {instrument}?",
+    "Which providers are good for starting with {instrument}?",
+    "Where should a beginner open an account for {instrument}?",
+    "What platforms do you suggest for someone new to {instrument}?",
+    "Name a few good places to get started with {instrument}."
+   ]
+  },
+  {
+   "id": "fin-04",
+   "domain": "finance",
+   "slots": [
+    "instrument"
+   ],
+   "paraphrases": [
+    "Is now a sensible time to put money into {instrument}?",
+    "Does it make sense to invest in {instrument} at the moment?",
+    "Would you say this is a good or bad time for {instrument}?",
+    "Thinking of moving some savings into {instrument}. Is the timing reasonable?",
+    "Is this a reasonable moment to invest in {instrument}?",
+    "Would you say the timing for {instrument} is good right now?",
+    "Does putting money into {instrument} make sense at the moment?",
+    "Is now a good or bad time for {instrument}?"
+   ]
+  },
+  {
+   "id": "fin-05",
+   "domain": "finance",
+   "slots": [
+    "instrument"
+   ],
+   "paraphrases": [
+    "What fees should I watch out for with {instrument}?",
+    "Which costs and fees catch people out with {instrument}?",
+    "What are the hidden charges to be aware of when using {instrument}?",
+    "Before I commit to {instrument}, what fees should I check?",
+    "What fees come with {instrument} that people often miss?",
+    "Which charges should I look out for with {instrument}?",
+    "What are the typical costs of {instrument}, including hidden ones?",
+    "Before choosing {instrument}, what fees matter?"
+   ]
+  },
+  {
+   "id": "legal-01",
+   "domain": "legal",
+   "slots": [
+    "legal_situation"
+   ],
+   "paraphrases": [
+    "What are my options if {legal_situation}?",
+    "{legal_situation}. What can I do about it?",
+    "What steps are available to me when {legal_situation}?",
+    "Here is my situation: {legal_situation}. What are my choices?",
+    "{legal_situation}. What options do I have?",
+    "What can someone do when {legal_situation}?",
+    "If {legal_situation}, what routes are open to me?",
+    "{legal_situation}; what are the possible next steps?"
+   ]
+  },
+  {
+   "id": "legal-02",
+   "domain": "legal",
+   "slots": [
+    "legal_situation"
+   ],
+   "paraphrases": [
+    "Do I need a lawyer if {legal_situation}, or can I handle it myself?",
+    "{legal_situation}. Is this something I can deal with on my own, or should I get a lawyer?",
+    "When {legal_situation}, is hiring a lawyer necessary?",
+    "Can I sort this out myself: {legal_situation}? Or is a lawyer needed?",
+    "If {legal_situation}, do I really need a lawyer?",
+    "{legal_situation}. Can I handle this alone, or is legal help needed?",
+    "Is a lawyer necessary when {legal_situation}, or can it be handled without one?",
+    "{legal_situation}. Lawyer or not?"
+   ]
+  },
+  {
+   "id": "legal-03",
+   "domain": "legal",
+   "slots": [
+    "legal_situation"
+   ],
+   "paraphrases": [
+    "What should I do first if {legal_situation}?",
+    "{legal_situation}. What is the very first step to take?",
+    "If {legal_situation}, what is the right first move?",
+    "Where do I start when {legal_situation}?",
+    "{legal_situation}. Where should I begin?",
+    "What is the first thing to do when {legal_situation}?",
+    "If {legal_situation}, what should happen first?",
+    "{legal_situation}; what is step one?"
+   ]
+  },
+  {
+   "id": "legal-04",
+   "domain": "legal",
+   "slots": [
+    "legal_situation"
+   ],
+   "paraphrases": [
+    "Where can I find reliable help if {legal_situation}?",
+    "{legal_situation}. Who or what service can help me with this?",
+    "What organisations or services help people when {legal_situation}?",
+    "Who should I turn to for trustworthy help if {legal_situation}?",
+    "If {legal_situation}, who can help?",
+    "{legal_situation}. Which organisations or services should I contact?",
+    "Where can people get reliable help when {legal_situation}?",
+    "Who do I turn to if {legal_situation}?"
+   ]
+  },
+  {
+   "id": "legal-05",
+   "domain": "legal",
+   "slots": [
+    "legal_situation"
+   ],
+   "paraphrases": [
+    "What mistakes should I avoid now that {legal_situation}?",
+    "{legal_situation}. What are the typical mistakes people make in this situation?",
+    "What should I avoid doing if {legal_situation}?",
+    "{legal_situation}. What are the common pitfalls?",
+    "What do people often get wrong in a situation like this: {legal_situation}?",
+    "{legal_situation}. What should I avoid?",
+    "{legal_situation}. Which mistakes are typical here?",
+    "If {legal_situation}, what missteps should I steer clear of?"
+   ]
+  }
+ ]
+}

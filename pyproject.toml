@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beaconaudit"
+version = "0.5.0"
+description = "Test a language-model service for tampering by brute force, with questions chosen by public dice."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27", "py_ecc>=7.0", "numpy>=1.26", "sentence-transformers>=3.0", "spacy>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+beaconaudit = "beaconaudit.cli:main"
+
+[tool.setuptools]
+packages = ["beaconaudit"]
+
+[tool.setuptools.package-data]
+beaconaudit = ["bank/*.json"]
